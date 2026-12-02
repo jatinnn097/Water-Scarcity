@@ -1,0 +1,232 @@
+{
+  "split_info": {
+    "train_period": "1996\u20132011",
+    "test_period": "2012\u20132015",
+    "train_samples": 22080,
+    "test_samples": 5520,
+    "lstm_train_sequences": 20815,
+    "lstm_test_sequences": 5520,
+    "lstm_epochs_trained": 18
+  },
+  "models": {
+    "random_forest": {
+      "name": "Random Forest",
+      "mae": 4.407,
+      "rmse": 6.004,
+      "r2": 0.9056,
+      "accuracy": 80.18,
+      "precision": 80.42,
+      "recall": 80.18,
+      "f1_score": 80.25,
+      "rain_mae": 45.8,
+      "gw_mae": 0.327
+    },
+    "xgboost": {
+      "name": "XGBoost",
+      "mae": 4.278,
+      "rmse": 5.781,
+      "r2": 0.9125,
+      "accuracy": 80.91,
+      "precision": 80.99,
+      "recall": 80.91,
+      "f1_score": 80.94,
+      "rain_mae": 46.53,
+      "gw_mae": 0.401
+    },
+    "lstm": {
+      "name": "LSTM (TensorFlow/Keras)",
+      "mae": 4.416,
+      "rmse": 5.929,
+      "r2": 0.9079,
+      "accuracy": 79.66,
+      "precision": 79.92,
+      "recall": 79.66,
+      "f1_score": 79.7,
+      "rain_mae": 42.78,
+      "gw_mae": 0.649
+    }
+  },
+  "shap_global": [
+    {
+      "feature": "rainfall_mm",
+      "label": "Monthly Rainfall (mm)",
+      "shap_importance": 8.432,
+      "shap_share_pct": 27.63,
+      "rf_importance_pct": 58.18
+    },
+    {
+      "feature": "groundwater_level_m",
+      "label": "Groundwater Depth (m bgl)",
+      "shap_importance": 4.1231,
+      "shap_share_pct": 13.51,
+      "rf_importance_pct": 8.32
+    },
+    {
+      "feature": "per_capita_demand_lpd",
+      "label": "Per-Capita Demand (LPD)",
+      "shap_importance": 3.6732,
+      "shap_share_pct": 12.04,
+      "rf_importance_pct": 11.82
+    },
+    {
+      "feature": "aridity_index",
+      "label": "Aridity Index",
+      "shap_importance": 3.1381,
+      "shap_share_pct": 10.28,
+      "rf_importance_pct": 5.57
+    },
+    {
+      "feature": "next_month_sin",
+      "label": "Seasonal Cycle (Sin)",
+      "shap_importance": 2.2297,
+      "shap_share_pct": 7.31,
+      "rf_importance_pct": 4.6
+    },
+    {
+      "feature": "rain_lag1",
+      "label": "Prior Month Rainfall (mm)",
+      "shap_importance": 1.867,
+      "shap_share_pct": 6.12,
+      "rf_importance_pct": 1.75
+    },
+    {
+      "feature": "next_month_cos",
+      "label": "Seasonal Cycle (Cos)",
+      "shap_importance": 1.856,
+      "shap_share_pct": 6.08,
+      "rf_importance_pct": 0.79
+    },
+    {
+      "feature": "rain_anomaly_pct",
+      "label": "Rainfall Anomaly (%)",
+      "shap_importance": 1.0076,
+      "shap_share_pct": 3.3,
+      "rf_importance_pct": 1.54
+    },
+    {
+      "feature": "daily_consumption_mld",
+      "label": "Daily Water Consumption (MLD)",
+      "shap_importance": 0.819,
+      "shap_share_pct": 2.68,
+      "rf_importance_pct": 1.98
+    },
+    {
+      "feature": "rain_lag3_mean",
+      "label": "3-Month Avg Rainfall (mm)",
+      "shap_importance": 0.8101,
+      "shap_share_pct": 2.65,
+      "rf_importance_pct": 0.7
+    },
+    {
+      "feature": "reservoir_storage_pct",
+      "label": "Reservoir Storage (%)",
+      "shap_importance": 0.6842,
+      "shap_share_pct": 2.24,
+      "rf_importance_pct": 1.71
+    },
+    {
+      "feature": "temp_c",
+      "label": "Avg Temperature (\u00b0C)",
+      "shap_importance": 0.4678,
+      "shap_share_pct": 1.53,
+      "rf_importance_pct": 0.99
+    },
+    {
+      "feature": "reservoir_lag1",
+      "label": "Prior Month Reservoir (%)",
+      "shap_importance": 0.4384,
+      "shap_share_pct": 1.44,
+      "rf_importance_pct": 0.59
+    },
+    {
+      "feature": "population_millions",
+      "label": "Population (Millions)",
+      "shap_importance": 0.3635,
+      "shap_share_pct": 1.19,
+      "rf_importance_pct": 0.31
+    },
+    {
+      "feature": "state_encoded",
+      "label": "State Hydrological Zone",
+      "shap_importance": 0.3148,
+      "shap_share_pct": 1.03,
+      "rf_importance_pct": 0.38
+    },
+    {
+      "feature": "gw_lag1",
+      "label": "Prior Month Groundwater (m)",
+      "shap_importance": 0.21,
+      "shap_share_pct": 0.69,
+      "rf_importance_pct": 0.52
+    },
+    {
+      "feature": "gw_change_12m",
+      "label": "12-Month GW Depletion (m)",
+      "shap_importance": 0.0834,
+      "shap_share_pct": 0.27,
+      "rf_importance_pct": 0.27
+    }
+  ],
+  "eda_audit": {
+    "sources": [
+      {
+        "name": "IMD Subdivision Rainfall (1901\u20132015)",
+        "file": "imd_rainfall_1901_2015.csv",
+        "raw_rows": 4116,
+        "columns": 19,
+        "year_range": "1901\u20132015",
+        "subdivisions": 36
+      },
+      {
+        "name": "CGWB Monitoring Wells (1996\u20132017)",
+        "file": "cgwb_groundwater.csv",
+        "raw_rows": 28076,
+        "columns": 93,
+        "year_range": "1996\u20132017",
+        "states": 24,
+        "districts": 522
+      },
+      {
+        "name": "IMD Seasonal Mean Temperature",
+        "file": "imd_temp_1901_2017.csv",
+        "raw_rows": 15,
+        "columns": 6,
+        "year_range": "1901\u20131915"
+      }
+    ],
+    "cleaning": {
+      "imd_duplicates_removed": 0,
+      "imd_missing_values_imputed": 70,
+      "imd_missing_after": 0,
+      "cgwb_duplicates_removed": 0,
+      "cgwb_well_readings_missing_raw": 1394250,
+      "cgwb_district_months_interpolated": 20871,
+      "total_integrated_records": 41400,
+      "observed_training_window": "1996\u20132015",
+      "states_covered": 31,
+      "districts_covered": 115
+    },
+    "correlations": {
+      "rainfall_mm": 0.706,
+      "temp_c": -0.435,
+      "groundwater_level_m": -0.578,
+      "reservoir_storage_pct": 0.824,
+      "daily_consumption_mld": -0.307,
+      "water_availability_index": 1.0,
+      "scarcity_probability": -0.976
+    },
+    "summary": {
+      "avg_rainfall_mm": 122.39,
+      "avg_temp_c": 23.44,
+      "avg_groundwater_m": 6.27,
+      "avg_reservoir_pct": 58.96,
+      "avg_availability_index": 57.53,
+      "risk_distribution": {
+        "Low": 14793,
+        "Moderate": 13333,
+        "High": 9144,
+        "Critical": 4130
+      }
+    }
+  }
+}

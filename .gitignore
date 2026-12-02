@@ -1,0 +1,20 @@
+# Python virtual environments & cache
+backend/venv/
+**/__pycache__/
+*.py[cod]
+*.pyo
+.Python
+
+# Node & Vite build artifacts
+frontend/node_modules/
+frontend/dist/
+.vite/
+
+# Unused large raw GeoJSON intermediates (india_states_2019.geojson & simplified JSON are kept)
+data/india_states.geojson
+data/india_modern.geojson
+
+# OS & Editor temporary files
+.DS_Store
+Thumbs.db
+*.log
